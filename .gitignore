@@ -1,0 +1,15 @@
+# LaTeX et Beamer
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+
+# PDF compilé
+/krepe.pdf

@@ -1,0 +1,50 @@
+% !TeX program = xelatex
+
+\documentclass[t,10pt,aspectratio=169]{beamer}
+
+\usetheme{CEA23}
+\usetikzlibrary{arrows.meta,fit,backgrounds}
+\usepackage[english]{babel}
+
+\newcommand{\smalltitle}[1]{\textcolor{CEAred}{\textbf{#1}}}
+
+\setbeamertemplate{background}{
+    \begin{tikzpicture}
+        \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+        \pgftext[left,base]{\pgfuseimage{background1}}
+        \pgftext[left,base]{\pgfuseimage{background2}}
+    \end{tikzpicture}%
+}
+
+\title{KREPE}
+\author{The CExA Team}
+
+\begin{document}
+
+\begin{frame}{KREPE: test one kernel, not the whole application}
+    \framesubtitle{\small Kernel Replay Execution for Performance Evaluation}
+
+    \smalltitle{The idea}
+
+    Capture real application data and replay one Kokkos kernel in isolation,
+    without rerunning the full application.
+
+    \vspace{1.1em}
+    \begin{itemize}
+        \setlength{\itemsep}{0.8em}
+        \item \textbf{Performance} --- Test different parameters.
+        \item \textbf{Debugging} --- Investigate bugs using captured inputs.
+        \item \textbf{Result checks} --- Check results after code or parameter changes.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{KREPE: capture data, replay the kernel}
+    \centering
+    \makebox[\linewidth][c]{%
+        \resizebox{1.06\linewidth}{!}{%
+            \input{figures/krepe_workflow}%
+        }%
+    }
+\end{frame}
+
+\end{document}

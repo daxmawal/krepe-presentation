@@ -1,0 +1,71 @@
+\begin{tikzpicture}[
+    box/.style={draw=black!30, rounded corners=3pt, fill=black!3,
+        text width=2.4cm, minimum height=2.2cm, inner sep=6pt},
+    toptext/.style={anchor=north, align=center, text width=2.4cm,
+        inner sep=0pt, yshift=-6pt, font=\scriptsize},
+    flow/.style={-{Latex[length=2.2mm]}, draw=CEAred, thick},
+    planned/.style={flow, dashed},
+    label/.style={font=\scriptsize, align=center, inner sep=3pt}
+]
+    \node[box] (application) at (0,0) {};
+    \node[toptext] at (application.north) {
+        \textbf{\footnotesize Application}\\[5pt]
+        Full simulation
+    };
+    \node[box, fill=CEAred!4] (capture) at (3.55,0) {};
+    \node[toptext] at (capture.north) {
+        \textbf{\footnotesize Capture}\\[5pt]
+        Save Kokkos\\kernel data
+    };
+    \node[box, fill=CEAred!4, text width=3.5cm] (replay) at (7.65,0) {};
+    \node[toptext, text width=3.5cm] at (replay.north) {
+        \textbf{\footnotesize Replay}\\[5pt]
+        One Kokkos kernel\\[3pt]
+        in a user-prepared\\mini-app
+    };
+
+    \coordinate (krepe-left) at ([xshift=-6pt]capture.west);
+    \coordinate (krepe-bottom) at ([yshift=-6pt]replay.south);
+    \coordinate (krepe-top) at ([yshift=6pt]capture.north);
+    \begin{scope}[on background layer]
+        \node[fit=(krepe-left)(krepe-bottom)(krepe-top)(capture)(replay), draw=CEAred, line width=0.8pt,
+            rounded corners=5pt, fill=CEAred!2, inner sep=5pt]
+            (krepe) {};
+    \end{scope}
+    \node[fill=white, text=CEAred, font=\footnotesize\bfseries,
+        inner xsep=6pt, inner ysep=1pt]
+        at (krepe.north) {KREPE};
+
+    \draw[flow] (application.east) -- (capture.west);
+    \draw[flow] (capture.east) -- (replay.west);
+
+    \node[box, draw=CEAred, dashed, text width=3.5cm,
+        minimum height=1.8cm] (tuner) at (7.65,-3.7) {};
+    \node[toptext, text width=3.5cm] at (tuner.north) {
+        \textbf{\footnotesize Auto-tuning}\\[4pt]
+        A-DECA and APEX
+    };
+
+    \draw[planned] (tuner.north -| 6.75,0) --
+        node[label, left, yshift=-2pt, text width=2.4cm] {Try different\\parameters}
+        (replay.south -| 6.75,0);
+    \draw[planned] (replay.south -| 8.55,0) --
+        node[label, right, yshift=-2pt, text width=2.7cm] {Execution time +\\optional checks}
+        (tuner.north -| 8.55,0);
+
+    \draw[planned] (tuner.east) -- ++(1.5,0)
+        node[label, right, text width=3.0cm] {Best parameters\\found};
+
+    \visible<2->{
+        \node[box, text width=3.5cm, minimum height=1.5cm] (debugging) at (12.75,-0.6) {};
+        \node[toptext, text width=3.5cm] at (debugging.north) {
+            \textbf{\footnotesize Debugging}\\[5pt]
+            Investigate bugs
+        };
+        \node[box, text width=3.5cm, minimum height=1.5cm,
+            align=center, font=\footnotesize\bfseries] (other) at (12.75,1.4)
+            {Other use cases};
+        \draw[flow] (replay.east |- 0,0.55) -- (other.west);
+        \draw[flow] (replay.east |- 0,-0.6) -- (debugging.west);
+    }
+\end{tikzpicture}
